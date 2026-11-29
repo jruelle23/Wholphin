@@ -77,6 +77,7 @@ fun createDeviceProfile(
     forceEnabledHdr: Set<String>,
     forceDisabledHdr: Set<String>,
     maxResolution: Int,
+    maxAvcLevel: Int = 0,
 ) = buildDeviceProfile {
     val allowedAudioCodecs =
         when {
@@ -104,6 +105,7 @@ fun createDeviceProfile(
     val detectedAvcMainLevel = mediaTest.getAVCMainLevel()
     val avcMainLevel =
         when {
+            maxAvcLevel > 0 -> maxAvcLevel
             detectedAvcMainLevel <= 0 -> detectedAvcMainLevel
             avcLevel51Cap -> minOf(detectedAvcMainLevel, 51)
             else -> detectedAvcMainLevel
